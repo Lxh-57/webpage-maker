@@ -1,0 +1,12 @@
+{
+  "id": "resume",
+  "name": "个人简历",
+  "description": "专业双栏简历版式，突出经历、技能与联系方式。",
+  "tags": [
+    "求职",
+    "简历",
+    "专业"
+  ],
+  "accent": "#0ea5e9",
+  "thumb": "thumb.svg"
+}

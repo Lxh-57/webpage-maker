@@ -1,0 +1,12 @@
+{
+  "id": "landing",
+  "name": "产品落地页",
+  "description": "清晰的产品介绍结构，包含首屏、功能亮点与转化按钮。",
+  "tags": [
+    "产品",
+    "营销",
+    "浅色"
+  ],
+  "accent": "#2563eb",
+  "thumb": "thumb.svg"
+}

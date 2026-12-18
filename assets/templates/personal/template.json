@@ -1,0 +1,12 @@
+{
+  "id": "personal",
+  "name": "个人主页",
+  "description": "温柔粉色系个人名片，适合展示简介、社交链接与近况。",
+  "tags": [
+    "个人",
+    "简介",
+    "柔和"
+  ],
+  "accent": "#db2777",
+  "thumb": "thumb.svg"
+}

@@ -1,0 +1,23 @@
+# 依赖
+node_modules/
+
+# 构建产物与安装包（体积大，不纳入 Git）
+build/dist/
+build/out/
+dist/
+out/
+*.exe
+*.msi
+
+# 测试/运行产物
+e2e/artifacts/
+e2e/screenshots/
+*.log
+npm-debug.log*
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

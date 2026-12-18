@@ -1,0 +1,12 @@
+{
+  "id": "blog",
+  "name": "博客文章",
+  "description": "舒适阅读排版，适合长文、随笔与技术分享。",
+  "tags": [
+    "博客",
+    "文章",
+    "阅读"
+  ],
+  "accent": "#0f766e",
+  "thumb": "thumb.svg"
+}

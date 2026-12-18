@@ -1,0 +1,27 @@
+{
+  "name": "webcraft",
+  "productName": "网页工坊",
+  "version": "1.0.0",
+  "description": "网页工坊 — Windows 网页可视化编辑器，所见即所得编辑、实时代码同步、标准网页导出。",
+  "main": "main/main.js",
+  "author": "WebCraft",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "node e2e/run-e2e.js",
+    "assets": "node build/generate-assets.js",
+    "package": "node build/package.js",
+    "build:installer": "powershell -NoProfile -ExecutionPolicy Bypass -File build/build-installer.ps1"
+  },
+  "dependencies": {
+    "node-html-parser": "9.0.22"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "codemirror": "5.65.21",
+    "electron": "45.8.2",
+    "playwright-core": "1.66.1"
+  }
+}
