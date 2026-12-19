@@ -1,6 +1,6 @@
 # 网页工坊（WebCraft）
 
-网页工坊是一款完全离线的 **网页可视化编辑器**：像写文档一样通过点击、输入、拖拽来编辑网页，实时生成并同步标准代码，保存时导出为可直接打开或部署的静态网页文件夹。项目同时提供 **Windows 桌面版** 和 **Android 版**，两端复用同一套渲染层、代码生成规则与导出格式。
+网页工坊是一款完全离线的 **网页可视化编辑器**：像写文档一样通过点击、输入、拖拽来编辑网页，实时生成并同步标准代码，保存时导出为可直接打开或部署的静态网页文件夹。项目同时提供 **Windows 桌面版** 与 **Android 版**；两端统一使用浅色 Fluent / PowerPoint 风格界面、同一套图标、模板与代码生成规则，并共享标准网页导出格式。
 
 - **开源地址**：<https://github.com/Lxh-57/webpage-maker>
 - **许可协议**：MIT（见 [windows/LICENSE](windows/LICENSE) 与 [Android/LICENSE](Android/LICENSE)）
@@ -9,13 +9,13 @@
 
 | 平台 | 当前版本 | 安装包 | 系统要求 |
 |------|----------|--------|----------|
-| Windows 桌面版 | `0.2.1` | `安装包\网页工坊-Setup-0.2.1.exe` | Windows 10 / 11 x64 |
-| Android 版 | `0.2.0` | `安装包\网页工坊-Android-0.2.0.apk` | Android 8.0+（API 26+） |
+| Windows 桌面版 | `1.0.0` | `安装包\网页工坊-Setup-1.0.0.exe` | Windows 10 / 11 x64 |
+| Android 版 | `1.0.0` | `安装包\网页工坊-Android-1.0.0.apk` | Android 8.0+（API 26+） |
 
-GitHub 发行版：[网页工坊 v0.2.1](https://github.com/Lxh-57/webpage-maker/releases/tag/v0.2.1)，包含：
+GitHub 发行版：[网页工坊 v1.0.0](https://github.com/Lxh-57/webpage-maker/releases/tag/v1.0.0)，包含：
 
-- `webpage-maker-Setup-0.2.1.exe`（Windows 安装包，约 110.8 MB）
-- `webpage-maker-Android-0.2.0.apk`（Android 安装包，约 0.4 MB）
+- `webpage-maker-Setup-1.0.0.exe`（Windows 安装包，约 110.8 MB）
+- `webpage-maker-Android-1.0.0.apk`（Android 安装包，约 0.4 MB）
 
 ## 功能总览
 
@@ -46,12 +46,13 @@ GitHub 发行版：[网页工坊 v0.2.1](https://github.com/Lxh-57/webpage-maker
 
 ## Windows 桌面版
 
-### 0.2.1 界面与图标
+### 1.0.0 统一界面与图标
 
-- 界面改为 PowerPoint 风格的浅色 Fluent 界面：浅灰标题栏、平面功能区、左侧页面缩略图、灰色画布和右侧任务窗格。
-- 去掉原深色渐变、玻璃拟态卡片与紫蓝发光配色，并统一了设置、模板、新手引导、关于和页面设置等弹窗样式。
-- 新图标为「珊瑚橙圆角底板 + 白色折角纸页 + 铅笔」的简洁造型，不含字母；应用、欢迎页、引导、关于页以及安装程序图标均已更新。
-- 默认新网页的强调色改为 Office 橙，代码生成、编辑、源码回写、模板、背景和导出功能保持不变；同时修复了设置中背景缩略图不显示的问题。
+- Windows 与 Android 统一为 PowerPoint 风格的浅色 Fluent 界面：浅灰标题栏、平面功能区、欢迎页背景预览卡片、页面缩略图（宽屏）、灰色画布与属性/任务窗格；设置、模板、新手引导、关于和页面设置等弹窗使用一致的控件样式。
+- 去掉原深色渐变、玻璃拟态卡片与紫蓝发光配色；默认新网页的强调色改为 Office 橙，编辑选区、拖拽手柄与画布配色同步更新。
+- 两个平台统一使用「珊瑚橙圆角底板 + 白色折角纸页 + 铅笔」新图标，不含字母；Windows 应用/安装程序、Android 自适应启动图标、启动页与渲染层 Logo 均已更新。
+- Android 版同步获得主题背景预览、页面缩略图、关于页 Logo 与页面设置默认值；代码生成器与 6 套模板的按钮阴影、强调色和 Windows 端保持一致。
+- Android 端针对不同屏幕比例与字号设置重新实现响应式布局：手机、竖屏平板与矮屏横屏使用紧凑布局，宽屏平板/横屏使用与 Windows 相同的桌面式布局；详见 [Android 版 · 界面与响应式布局](#界面与响应式布局)。
 
 ### 编辑体验
 
@@ -153,11 +154,11 @@ npm run sign
 
 ### 安装包说明
 
-- 输出位置：工作区同级 `安装包\网页工坊-Setup-0.2.1.exe`。
+- 输出位置：工作区同级 `安装包\网页工坊-Setup-1.0.0.exe`。
 - **按机器安装**（需要管理员权限），默认安装到 `C:\Program Files\网页工坊`，可自定义安装路径。
 - 安装向导为简体中文，可勾选开始菜单快捷方式、桌面快捷方式和固定到任务栏（尽力而为）。
 - 安装包内置全部运行时与资源，支持离线安装；用户创建的网页项目文件夹卸载时不会删除。
-- 静默安装示例：`网页工坊-Setup-0.2.1.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS="startmenu,desktopicon,taskbar" /DIR="D:\Test\网页工坊"`。
+- 静默安装示例：`网页工坊-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS="startmenu,desktopicon,taskbar" /DIR="D:\Test\网页工坊"`。
 - 应用与安装程序使用本地自签名代码签名证书；在正式发布场景请替换为受信任的 CA 证书，否则 Windows SmartScreen 可能提示未知发布者。
 
 ### 测试
@@ -188,6 +189,15 @@ npm run sign
 
 APK 约 0.4 MB，不包含额外运行时，完全离线；无需在 Android 上引入 Node 或 Chromium 之外的运行时。
 
+### 界面与响应式布局
+
+Android 版直接复用 Windows 的 `styles.css` + `fluent.css`，因此配色、控件、图标、主题背景卡片、模板与引导样式与桌面端一致；`android.css` 只负责触控热区、移动端排版与抽屉面板。视口分类由 `android-layout.js` 在首帧前完成，并在旋转、分屏、折叠屏展开与软键盘变化时更新：
+
+- **紧凑布局**：视口宽度 ≤ 960 CSS px，或横屏且高度 ≤ 540 CSS px（手机、竖屏平板、矮屏横屏、分屏窗口）。欢迎页使用底部导航与 2 列/自适应卡片；编辑页使用两行标题栏、横向紧凑功能区与底部属性/源码抽屉；横屏时抽屉改为右侧滑入、功能区隐藏分组标题以保留画布高度。
+- **桌面式布局**：宽度 > 960 CSS px 且不满足矮屏条件（横屏平板、大屏设备）。沿用 Windows 的左侧导航、欢迎页分栏、页面缩略图、常驻右侧面板与同步状态，最大化利用横向空间。
+- **字号与图标防重叠**：`html` 关闭 WebView 自动文字放大（`text-size-adjust: 100%`）；标题栏、模式切换、工具栏、底部导航与卡片均使用 `minmax(0, 1fr)` 弹性列、独立图标列与可换行标签，取消会互相挤压的固定行高；弹窗与抽屉用 `dvh` 限制高度并允许内部滚动。窄屏下隐藏次要文字（如保存按钮文字、路径），但保留图标与 `title`/无障碍名称。
+- **安全区与触控**：底部导航、面板与弹窗底部使用 `env(safe-area-inset-*)`，触控目标保持 ≥ 44 px 的重叠安全余量；Android 系统状态栏/导航栏改为与 Fluent 浅色界面一致的深色图标。
+
 ### 功能与 Android 适配
 
 保留桌面版能力：首次启动引导、欢迎页、四张功能卡片、6 张背景与自定义背景、6 套模板、所见即所得编辑、样式工具、属性/高级属性、开发者模式 HTML/CSS/JS 源码面板、页面设置、模板、导入、上次保存、设置与标准网页导出。
@@ -198,7 +208,7 @@ APK 约 0.4 MB，不包含额外运行时，完全离线；无需在 Android 上
 | 资源管理器打开项目文件夹 | 「导出位置」提示导出路径；保存时自动导出到 `下载/WebCraft/<项目文件夹>` |
 | 鼠标拖动调顺序 / 拖拽插入 | 点选元素后拖动左上角手柄；工具栏点按插入；已适配触控事件 |
 | `Ctrl+S` 等快捷键 | 外接键盘仍可使用，同时所有操作都有触屏按钮 |
-| 桌面固定宽度布局 | 手机竖屏重新排版：顶部两行工具区、底部属性/源码抽屉、全宽画布；平板/横屏保持可用布局 |
+| 桌面固定宽度布局 | 手机/竖屏平板使用底部导航、两行标题栏与底部抽屉；横屏与宽屏平板切换为紧凑横屏或桌面式布局（含页面缩略图与常驻面板） |
 | 桌面目录对话框 | Android Storage Access Framework（SAF）选择 HTML、图片或整个项目文件夹 |
 
 ### 数据与存储
@@ -230,7 +240,7 @@ Android/
 │       │   └── FileUtil.java               # 文件、命名、MIME 工具
 │       ├── res/                            # 图标、启动页、主题、字符串
 │       └── assets/
-│           ├── www/                        # 移动端渲染层（含 android.css、bridge.js）
+│           ├── www/                        # 移动端渲染层（含 fluent.css、android.css、android-layout.js、bridge.js、icon.png）
 │           ├── backgrounds/                # 6 张内置 SVG 背景
 │           └── templates/                  # 6 套模板
 ├── keystore/webcraft-release.jks           # 本地发布签名密钥
@@ -244,7 +254,10 @@ Android/
 
 - `app/src/main/assets/www/bridge.js`：桌面 `window.webcraft` API 的 Android 实现。
 - `app/src/main/assets/www/vendor/codegen.browser.js`：由 `windows/main/services/codegen.js` 打包而来，请勿手工修改；桌面版 codegen 更新后重新生成。
-- `app/src/main/assets/www/android.css`：移动端布局、抽屉面板、触控热区和弹窗适配。
+- `app/src/main/assets/www/fluent.css`：与 Windows 共用的 Fluent / Office 主题，Android 端保持同步。
+- `app/src/main/assets/www/android.css`：紧凑布局、触控热区、抽屉面板、安全区与弹窗适配。
+- `app/src/main/assets/www/android-layout.js`：根据宽度/高度/横竖屏切换 `.wf-compact` 与 `.wf-compact-landscape`。
+- `app/src/main/assets/www/icon.png`：与 Windows 一致的新图标；Android 启动图标由 `res/mipmap-*` 与 `res/drawable-xxxhdpi/ic_launcher_foreground.png` 提供。
 
 ### 构建
 
@@ -284,8 +297,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File '..\签名\自动签名.ps1'
 
 ### 测试与验证
 
-- Gradle `:app:assembleRelease` 编译成功，Android Lint（release vital）无问题。
-- APK 通过 `apksigner verify`（v2 签名）与 `aapt2 dump badging` 校验，确认无危险权限。
+- 1.0.0 APK 使用 JDK 17 与 Android SDK Build-Tools 35.0.1 的 `aapt2` → `javac` → `d8` → `zipalign` → `apksigner` 工具链构建并签名；仓库同时保留 Gradle 8.11.1 / AGP 8.7.3 的构建配置。
+- APK 通过 `apksigner verify`（v2 / v3 签名）与 `aapt2 dump badging`：`versionCode=3`、`versionName=1.0.0`、`minSdk=26`、`targetSdk=34`，无危险权限。
+- 用 Chromium 内核渲染 Android 渲染层并挂载 mock 原生桥，在 280×640、320×568、390×844、480×320、600×960、740×360、800×1280、900×700、1024×600、1024×768、1280×720、1366×768 视口以及 1.35× / 1.6× 文字缩放模拟下完成布局回归：无横向页面溢出，工具栏、底部导航、标题栏与卡片中的图标与文字不重叠；首次引导、设置、模板、项目列表、新建/保存/返回、属性与源码面板链路通过。
 - 使用 mock 原生层对浏览器版 codegen 与 `bridge.js` 进行了空白项目、模板项目、导入 HTML、实时生成、保存导出链路测试；渲染层模块通过 esbuild 语法/导入检查。
 - 当前构建环境没有可用的 Android 真机或模拟器，未做真机启动截图验证；建议首次安装后走一遍「首次引导 → 新建 → 编辑 → 保存 → 文件管理器打开 `下载/WebCraft`」流程。
 

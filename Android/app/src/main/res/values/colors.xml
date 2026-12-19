@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#4F46E5</color>
-    <color name="status_bar">#10162E</color>
-    <color name="splash_bg">#10162E</color>
+    <color name="primary">#C43E1C</color>
+    <color name="status_bar">#F3F2F1</color>
+    <color name="splash_bg">#F7F4F2</color>
     <color name="nav_bar">#FFFFFF</color>
-    <color name="icon_bg_start">#3A4BF0</color>
-    <color name="icon_bg_end">#1E88FF</color>
+    <color name="icon_bg_start">#E2542E</color>
+    <color name="icon_bg_end">#BC3F1E</color>
 </resources>

@@ -40,7 +40,7 @@ if ($code -ne 0) {
 }
 
 $outDir = Join-Path (Split-Path -Parent (Split-Path -Parent $root)) '安装包'
-$setup = Join-Path $outDir '网页工坊-Setup-0.2.1.exe'
+$setup = Join-Path $outDir '网页工坊-Setup-1.0.0.exe'
 if (-not (Test-Path -LiteralPath $setup)) {
   throw "安装包未生成：$setup"
 }

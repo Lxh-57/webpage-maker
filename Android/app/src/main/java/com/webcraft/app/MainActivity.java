@@ -24,7 +24,7 @@ public class MainActivity extends Activity {
         configureWindow();
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#10162e"));
+        webView.setBackgroundColor(Color.parseColor("#f3f2f1"));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
         WebSettings ws = webView.getSettings();
@@ -40,6 +40,7 @@ public class MainActivity extends Activity {
         ws.setJavaScriptCanOpenWindowsAutomatically(false);
         ws.setUseWideViewPort(true);
         ws.setLoadWithOverviewMode(true);
+        // 固定 100% 页面文字缩放，界面字号由 CSS clamp() 随视口自适应，避免系统超大字号把工具栏与图标挤出重叠。
         ws.setTextZoom(100);
         ws.setCacheMode(WebSettings.LOAD_DEFAULT);
         ws.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
@@ -75,10 +76,11 @@ public class MainActivity extends Activity {
 
     private void configureWindow() {
         Window window = getWindow();
-        window.setStatusBarColor(Color.parseColor("#10162e"));
+        window.setStatusBarColor(Color.parseColor("#f3f2f1"));
         window.setNavigationBarColor(Color.WHITE);
         View decor = window.getDecorView();
         int flags = decor.getSystemUiVisibility();
+        flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
         flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
         decor.setSystemUiVisibility(flags);
     }

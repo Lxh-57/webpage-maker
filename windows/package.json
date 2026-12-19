@@ -1,7 +1,7 @@
 {
   "name": "webcraft",
   "productName": "网页工坊",
-  "version": "0.2.1",
+  "version": "1.0.0",
   "description": "网页工坊 — Windows 网页可视化编辑器，所见即所得编辑、实时代码同步、标准网页导出。",
   "main": "main/main.js",
   "author": "WebCraft",

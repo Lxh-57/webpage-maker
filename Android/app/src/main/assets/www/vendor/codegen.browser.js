@@ -5300,7 +5300,7 @@
         fontFamily: "'Microsoft YaHei', 'PingFang SC', 'Segoe UI', system-ui, sans-serif",
         maxWidth: "960px",
         padding: "48px 32px",
-        accent: "#4f46e5"
+        accent: "#c43e1c"
       });
       var VOID_TAGS = /* @__PURE__ */ new Set([
         "area",
@@ -5441,7 +5441,7 @@
           "  font-weight: 600;",
           "  cursor: pointer;",
           "  transition: filter 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;",
-          "  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.22);",
+          "  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);",
           "}",
           "",
           ".page-content button:hover {",

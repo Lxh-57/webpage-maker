@@ -52,7 +52,7 @@ final class TemplateCatalog {
                 item.put("name", meta.optString("name", dirName));
                 item.put("description", meta.optString("description", ""));
                 item.put("tags", meta.optJSONArray("tags") == null ? new JSONArray() : meta.optJSONArray("tags"));
-                item.put("accent", meta.optString("accent", "#4f46e5"));
+                item.put("accent", meta.optString("accent", "#c43e1c"));
                 item.put("thumbUrl", AssetServer.assetUrl("templates/" + dirName + "/" + thumb));
                 items.add(item);
             } catch (JSONException ignored) {

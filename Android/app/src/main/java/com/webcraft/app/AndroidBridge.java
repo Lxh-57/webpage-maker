@@ -119,7 +119,7 @@ public final class AndroidBridge {
     }
 
     private JSONObject appInfo() throws Exception {
-        String version = "0.2.0";
+        String version = "1.0.0";
         try {
             PackageInfo info = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0);
             if (info.versionName != null) version = info.versionName;

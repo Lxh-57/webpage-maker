@@ -287,7 +287,7 @@ async function boot() {
     },
     onModeChanged: (mode) => {
       if (state.settings) state.settings.defaultMode = mode;
-      if (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) {
+      if (document.documentElement.classList.contains('wf-compact')) {
         setPanelOpen(mode === 'developer');
       }
     },
