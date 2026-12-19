@@ -1,0 +1,12 @@
+{
+  "id": "portfolio",
+  "name": "个人作品集",
+  "description": "深色质感布局，展示个人简介与精选项目案例。",
+  "tags": [
+    "设计",
+    "作品集",
+    "深色"
+  ],
+  "accent": "#7c5cff",
+  "thumb": "thumb.svg"
+}

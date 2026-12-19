@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>网页工坊</title>
+  <link rel="stylesheet" href="vendor/codemirror/lib/codemirror.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="android.css">
+</head>
+<body>
+  <div id="app">
+    <section id="welcome-screen" class="screen welcome-screen hidden" aria-label="欢迎页">
+      <div class="welcome-bg" id="welcome-bg"></div>
+      <div class="welcome-bg-tint"></div>
+      <aside class="welcome-rail" aria-label="欢迎页工具栏">
+        <div class="brand-mark" title="网页工坊">W</div>
+        <div class="rail-spacer"></div>
+        <button class="rail-btn" id="welcome-btn-bg" title="背景设置"><span class="rail-ic" data-icon="image" data-icon-size="21"></span><span class="rail-label">背景</span></button>
+        <button class="rail-btn" id="welcome-btn-settings" title="设置"><span class="rail-ic" data-icon="settings" data-icon-size="21"></span><span class="rail-label">设置</span></button>
+        <button class="rail-btn" id="welcome-btn-guide" title="新手引导"><span class="rail-ic" data-icon="help" data-icon-size="21"></span><span class="rail-label">引导</span></button>
+        <button class="rail-btn" id="welcome-btn-about" title="关于网页工坊"><span class="rail-ic" data-icon="info" data-icon-size="21"></span><span class="rail-label">关于</span></button>
+        <div class="rail-version" id="welcome-version">v1.0</div>
+      </aside>
+      <div class="welcome-main">
+        <header class="welcome-header">
+          <p class="welcome-eyebrow">WEB PAGE STUDIO</p>
+          <h1 class="welcome-greeting" id="welcome-greeting">Hi，早上好</h1>
+          <p class="welcome-sub">像写文档一样，轻松制作属于你的网页。</p>
+        </header>
+        <div class="welcome-cards" id="welcome-cards">
+          <button class="feature-card card-new" id="card-new" data-action="new">
+            <span class="card-icon" data-icon="plus" data-icon-size="24"></span>
+            <span class="card-title">新建网页</span>
+            <span class="card-desc">从空白页面开始创作</span>
+          </button>
+          <button class="feature-card card-import" id="card-import" data-action="import">
+            <span class="card-icon" data-icon="upload" data-icon-size="24"></span>
+            <span class="card-title">导入网页</span>
+            <span class="card-desc">导入已有 HTML 文件继续编辑</span>
+          </button>
+          <button class="feature-card card-last" id="card-last" data-action="last">
+            <span class="card-icon" data-icon="clock" data-icon-size="24"></span>
+            <span class="card-title">上次保存</span>
+            <span class="card-desc" id="card-last-desc">暂无保存记录</span>
+          </button>
+          <button class="feature-card card-template" id="card-template" data-action="templates">
+            <span class="card-icon" data-icon="template" data-icon-size="24"></span>
+            <span class="card-title">套用模板</span>
+            <span class="card-desc">从精选模板快速开始</span>
+          </button>
+        </div>
+        <div class="drop-zone" id="welcome-dropzone" tabindex="0" role="button" aria-label="打开已有项目">
+          <div class="drop-icon" data-icon="folder-open" data-icon-size="28"></div>
+          <div class="drop-text">
+            <strong>打开已有项目</strong>
+            <span>查看工作区项目，或从手机文件夹导入已有网页</span>
+          </div>
+          <div class="drop-arrow" data-icon="chevron-right" data-icon-size="20"></div>
+        </div>
+        <footer class="welcome-foot">
+          <span>本地编辑 · 实时生成标准 HTML / CSS / JS</span>
+          <span>离线可用 · 保存后导出到 下载/WebCraft</span>
+        </footer>
+      </div>
+    </section>
+
+    <section id="editor-screen" class="screen editor-screen hidden" aria-label="编辑页">
+      <header class="editor-header">
+        <div class="editor-titlebar">
+          <button class="icon-btn" id="editor-back" title="返回欢迎页" data-icon="arrow-left" data-icon-size="20"></button>
+          <div class="editor-brand"><span class="brand-mark small">W</span><span>网页工坊</span></div>
+          <div class="project-title-wrap">
+            <input id="project-title-input" class="project-title-input" maxlength="80" aria-label="网页标题" value="未命名网页">
+            <span class="project-path" id="project-path"></span>
+          </div>
+          <div class="titlebar-actions">
+            <span class="sync-badge" id="sync-badge" title="画布每次变化都会实时生成代码"><i class="sync-dot"></i><span id="sync-text">已实时同步</span></span>
+            <div class="mode-switch" id="mode-switch" role="group" aria-label="编辑模式">
+              <button class="mode-btn" data-mode="simple">简约模式</button>
+              <button class="mode-btn" data-mode="developer">开发者模式</button>
+            </div>
+            <button class="icon-btn panel-toggle-btn" id="btn-panel-toggle" type="button" title="打开属性与源码面板" aria-label="打开属性与源码面板" aria-expanded="false" data-icon="sliders" data-icon-size="20"></button>
+            <button class="btn btn-primary" id="btn-save" title="保存并导出到 下载/WebCraft"><span data-icon="save" data-icon-size="17"></span><span class="save-label">保存导出</span></button>
+          </div>
+        </div>
+        <div class="ribbon">
+          <nav class="ribbon-tabs" id="ribbon-tabs" aria-label="工具栏分类">
+            <button class="ribbon-tab" data-ribbon="file">文件</button>
+            <button class="ribbon-tab" data-ribbon="insert">插入</button>
+            <button class="ribbon-tab" data-ribbon="style">样式</button>
+            <button class="ribbon-tab" data-ribbon="element">元素</button>
+            <button class="ribbon-tab" data-ribbon="page">页面</button>
+          </nav>
+          <div class="ribbon-panels">
+            <div class="ribbon-panel" data-panel="file">
+              <div class="tool-group">
+                <span class="group-label">文件</span>
+                <div class="group-items">
+                  <button class="tool-btn accent" data-action="save" title="保存并导出标准网页 (Ctrl+S)"><span data-icon="save"></span>保存并导出</button>
+                  <button class="tool-btn" data-action="open-folder" title="查看网页导出位置"><span data-icon="folder-open"></span>导出位置</button>
+                  <button class="tool-btn" data-action="back" title="返回欢迎页"><span data-icon="arrow-left"></span>返回欢迎页</button>
+                </div>
+              </div>
+              <div class="tool-group">
+                <span class="group-label">历史</span>
+                <div class="group-items">
+                  <button class="tool-btn" data-action="undo" title="撤销 (Ctrl+Z)"><span data-icon="undo"></span>撤销</button>
+                  <button class="tool-btn" data-action="redo" title="重做 (Ctrl+Y)"><span data-icon="redo"></span>重做</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ribbon-panel" data-panel="insert">
+              <div class="tool-group">
+                <span class="group-label">点击插入到末尾，或拖拽到画布中的目标位置</span>
+                <div class="group-items insert-items">
+                  <button class="tool-btn insert-btn" draggable="true" data-insert="heading" title="插入标题"><span data-icon="heading"></span>标题</button>
+                  <button class="tool-btn insert-btn" draggable="true" data-insert="text" title="插入正文段落"><span data-icon="text"></span>正文</button>
+                  <button class="tool-btn insert-btn" draggable="true" data-insert="image" title="插入图片"><span data-icon="image"></span>图片</button>
+                  <button class="tool-btn insert-btn" draggable="true" data-insert="button" title="插入按钮"><span data-icon="button"></span>按钮</button>
+                  <button class="tool-btn insert-btn" draggable="true" data-insert="link" title="插入链接"><span data-icon="link"></span>链接</button>
+                  <button class="tool-btn insert-btn" draggable="true" data-insert="list" title="插入列表"><span data-icon="list"></span>列表</button>
+                  <button class="tool-btn insert-btn" draggable="true" data-insert="container" title="插入容器"><span data-icon="container"></span>容器</button>
+                  <button class="tool-btn insert-btn" draggable="true" data-insert="quote" title="插入引用"><span data-icon="quote"></span>引用</button>
+                  <button class="tool-btn insert-btn" draggable="true" data-insert="divider" title="插入分割线"><span data-icon="divider"></span>分割线</button>
+                  <button class="tool-btn insert-btn dev-only" draggable="true" data-insert="raw" title="插入原始 HTML 片段"><span data-icon="code"></span>原始 HTML</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ribbon-panel" data-panel="style">
+              <div class="tool-group">
+                <span class="group-label">文字</span>
+                <div class="group-items">
+                  <button class="tool-btn needs-selection" data-style-cmd="bold" title="加粗 (Ctrl+B)"><span data-icon="bold"></span></button>
+                  <button class="tool-btn needs-selection" data-style-cmd="italic" title="斜体 (Ctrl+I)"><span data-icon="italic"></span></button>
+                  <button class="tool-btn needs-selection" data-style-cmd="underline" title="下划线 (Ctrl+U)"><span data-icon="underline"></span></button>
+                  <label class="tool-field"><span>字号</span>
+                    <select id="font-size-select" class="mini-select">
+                      <option value="">默认</option>
+                      <option value="12px">12</option><option value="14px">14</option><option value="16px">16</option>
+                      <option value="18px">18</option><option value="20px">20</option><option value="24px">24</option>
+                      <option value="28px">28</option><option value="32px">32</option><option value="40px">40</option>
+                      <option value="48px">48</option><option value="64px">64</option>
+                    </select>
+                  </label>
+                  <label class="tool-field color-field"><span>文字色</span><input type="color" id="text-color-input" value="#1f2937"></label>
+                  <label class="tool-field color-field"><span>背景色</span><input type="color" id="bg-color-input" value="#ffffff"></label>
+                </div>
+              </div>
+              <div class="tool-group">
+                <span class="group-label">对齐</span>
+                <div class="group-items">
+                  <button class="tool-btn needs-selection" data-align="left" title="左对齐"><span data-icon="align-left"></span></button>
+                  <button class="tool-btn needs-selection" data-align="center" title="居中"><span data-icon="align-center"></span></button>
+                  <button class="tool-btn needs-selection" data-align="right" title="右对齐"><span data-icon="align-right"></span></button>
+                </div>
+              </div>
+              <div class="tool-group">
+                <span class="group-label">外观</span>
+                <div class="group-items">
+                  <label class="tool-field"><span>圆角</span>
+                    <select id="radius-select" class="mini-select">
+                      <option value="">默认</option><option value="0px">直角</option><option value="4px">4px</option>
+                      <option value="8px">8px</option><option value="12px">12px</option><option value="16px">16px</option>
+                      <option value="24px">24px</option><option value="999px">胶囊</option>
+                    </select>
+                  </label>
+                  <label class="tool-field"><span>内边距</span>
+                    <select id="padding-select" class="mini-select">
+                      <option value="">默认</option><option value="8px">紧凑</option><option value="12px 16px">小</option>
+                      <option value="16px 24px">中</option><option value="24px 32px">大</option><option value="0px">无</option>
+                    </select>
+                  </label>
+                  <label class="tool-field"><span>宽度</span>
+                    <select id="width-select" class="mini-select">
+                      <option value="">自动</option><option value="25%">25%</option><option value="50%">50%</option>
+                      <option value="75%">75%</option><option value="100%">100%</option><option value="auto">适应内容</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="ribbon-panel" data-panel="element">
+              <div class="tool-group">
+                <span class="group-label">选中元素</span>
+                <div class="group-items">
+                  <button class="tool-btn needs-selection" data-action="move-up" title="上移一位"><span data-icon="arrow-up"></span>上移</button>
+                  <button class="tool-btn needs-selection" data-action="move-down" title="下移一位"><span data-icon="arrow-down"></span>下移</button>
+                  <button class="tool-btn needs-selection" data-action="duplicate" title="复制元素 (Ctrl+D)"><span data-icon="copy"></span>复制</button>
+                  <button class="tool-btn danger needs-selection" data-action="delete" title="删除元素 (Delete)"><span data-icon="trash"></span>删除</button>
+                  <button class="tool-btn needs-selection" data-action="reset-style" title="清除此元素的行内样式"><span data-icon="reset"></span>重置样式</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ribbon-panel" data-panel="page">
+              <div class="tool-group">
+                <span class="group-label">页面</span>
+                <div class="group-items">
+                  <button class="tool-btn accent" data-action="page-settings" title="设置页面背景、字体与内容宽度"><span data-icon="settings"></span>页面设置</button>
+                  <button class="tool-btn" data-action="open-folder" title="查看网页导出位置"><span data-icon="folder-open"></span>导出位置</button>
+                  <button class="tool-btn" data-action="save"><span data-icon="save"></span>保存并导出</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="editor-body">
+        <main class="preview-area" id="preview-area">
+          <div class="preview-bar">
+            <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+            <span class="preview-page-title" id="preview-page-title">未命名网页</span>
+            <span class="preview-hint">点击文字直接编辑 · 选中元素后拖动左上角手柄调整顺序</span>
+          </div>
+          <div class="iframe-shell">
+            <iframe id="canvas-frame" title="网页预览画布"></iframe>
+          </div>
+        </main>
+        <div class="panel-resizer" id="panel-resizer" title="拖动调整右侧面板宽度"></div>
+        <aside class="right-panel" id="right-panel">
+          <div class="panel-grabber" aria-hidden="true"></div>
+          <div class="panel-tabs" id="panel-tabs">
+            <button class="panel-tab" data-panel-tab="inspector">属性</button>
+            <button class="panel-tab dev-only" data-panel-tab="html">HTML</button>
+            <button class="panel-tab dev-only" data-panel-tab="css">CSS</button>
+            <button class="panel-tab dev-only" data-panel-tab="js">JS</button>
+            <button class="panel-close" id="panel-close" type="button" title="关闭面板" aria-label="关闭面板" data-icon="x" data-icon-size="18"></button>
+          </div>
+          <div class="panel-body">
+            <div class="panel-pane" data-pane="inspector">
+              <div class="inspector-empty" id="inspector-empty">
+                <div class="insp-empty-icon" data-icon="sliders" data-icon-size="28"></div>
+                <strong>未选中元素</strong>
+                <p>点击画布中的文字、图片或按钮，即可在这里调整它的属性与样式。</p>
+                <div class="insp-tips">
+                  <span><b>双击</b> 直接修改文字</span>
+                  <span><b>拖动</b> 左上角手柄调整顺序</span>
+                  <span><b>Delete</b> 删除选中元素</span>
+                </div>
+              </div>
+              <div class="inspector-form hidden" id="inspector-form"></div>
+            </div>
+            <div class="panel-pane code-pane dev-only" data-pane="html">
+              <div class="code-toolbar">
+                <span>index.html · 编辑后自动应用到画布</span>
+                <button class="mini-btn" data-apply="html">立即应用</button>
+              </div>
+              <div class="code-editor" id="code-html"></div>
+            </div>
+            <div class="panel-pane code-pane dev-only" data-pane="css">
+              <div class="code-toolbar">
+                <span>styles.css · 保留 wf 标记可随页面设置更新基座样式</span>
+                <button class="mini-btn" data-apply="css">立即应用</button>
+              </div>
+              <div class="code-editor" id="code-css"></div>
+            </div>
+            <div class="panel-pane code-pane dev-only" data-pane="js">
+              <div class="code-toolbar">
+                <span>script.js · 编辑后自动保存到脚本</span>
+                <button class="mini-btn" data-apply="js">立即应用</button>
+              </div>
+              <div class="code-editor" id="code-js"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="panel-backdrop" id="panel-backdrop"></div>
+
+      <footer class="editor-statusbar">
+        <span id="status-path" class="status-path"></span>
+        <span id="status-elements"></span>
+        <span class="status-spacer"></span>
+        <span id="status-mode"></span>
+        <span id="status-saved"></span>
+      </footer>
+    </section>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script src="vendor/codemirror/lib/codemirror.js"></script>
+  <script src="vendor/codemirror/mode/xml/xml.js"></script>
+  <script src="vendor/codemirror/mode/javascript/javascript.js"></script>
+  <script src="vendor/codemirror/mode/css/css.js"></script>
+  <script src="vendor/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+  <script src="vendor/codemirror/addon/edit/closebrackets.js"></script>
+  <script src="vendor/codemirror/addon/edit/matchbrackets.js"></script>
+  <script src="vendor/codegen.browser.js"></script>
+  <script src="bridge.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
