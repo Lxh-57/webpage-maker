@@ -158,7 +158,7 @@ export function runOnboarding({ settings, mode = 'first' }) {
       if (phase === 'nickname') {
         topHtml = `
           <div class="onboard-top">
-            <div class="onboard-mark">W</div>
+            <div class="onboard-mark logo-mark"><img src="../assets/icon.png" alt=""></div>
             <h2 class="onboard-title">欢迎来到网页工坊</h2>
             <p class="onboard-desc">先告诉我们怎么称呼你。昵称用于欢迎页问候，之后可以随时在设置中修改。</p>
           </div>`;
@@ -172,7 +172,7 @@ export function runOnboarding({ settings, mode = 'first' }) {
       } else if (phase === 'intro') {
         topHtml = `
           <div class="onboard-top">
-            <div class="onboard-mark">W</div>
+            <div class="onboard-mark logo-mark"><img src="../assets/icon.png" alt=""></div>
             <h2 class="onboard-title">Hi，${escapeHtml(state.nickname)}！</h2>
             <p class="onboard-desc">接下来用几步了解网页工坊的核心功能。你也可以跳过引导，随时在欢迎页左侧重新打开它。</p>
           </div>`;
@@ -189,7 +189,7 @@ export function runOnboarding({ settings, mode = 'first' }) {
         const simpleActive = state.editorMode === 'simple';
         topHtml = `
           <div class="onboard-top">
-            <div class="onboard-mark">${mode === 'guide' ? '?' : 'W'}</div>
+            <div class="onboard-mark logo-mark"><img src="../assets/icon.png" alt=""></div>
             <h2 class="onboard-title">选择你的编辑模式</h2>
             <p class="onboard-desc">两种模式可以随时在编辑页顶部切换，之后也能在设置中更改默认模式。</p>
           </div>`;

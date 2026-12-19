@@ -39,10 +39,19 @@ if ($code -ne 0) {
   throw "Inno Setup 编译失败，退出码 $code"
 }
 
-$outDir = Join-Path (Split-Path -Parent $root) '安装包'
-$setup = Join-Path $outDir '网页工坊-Setup-1.0.0.exe'
+$outDir = Join-Path (Split-Path -Parent (Split-Path -Parent $root)) '安装包'
+$setup = Join-Path $outDir '网页工坊-Setup-0.2.1.exe'
 if (-not (Test-Path -LiteralPath $setup)) {
   throw "安装包未生成：$setup"
 }
 $sizeMb = [math]::Round((Get-Item -LiteralPath $setup).Length / 1MB, 1)
 Write-Host "安装包已生成：$setup ($sizeMb MB)"
+
+$signScript = Join-Path (Split-Path -Parent (Split-Path -Parent $root)) '签名\自动签名.ps1'
+if (Test-Path -LiteralPath $signScript) {
+  Write-Host '正在为 EXE 写入签名...'
+  & powershell -NoProfile -ExecutionPolicy Bypass -File $signScript -Target Exe
+  if ($LASTEXITCODE -ne 0) {
+    throw "EXE 自动签名失败，退出码 $LASTEXITCODE"
+  }
+}

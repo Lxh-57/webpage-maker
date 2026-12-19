@@ -244,7 +244,10 @@ export async function showTemplatesDialog(templates) {
 }
 
 function bgStyle(url) {
-  return url ? `background-image:url("${String(url).replace(/"/g, '\\"')}")` : '';
+  if (!url) return '';
+  // 这里的结果会放进 HTML 的 style="..." 属性；URL 用单引号包裹，避免双引号截断属性。
+  const safe = String(url).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"');
+  return `background-image:url('${safe}')`;
 }
 
 export async function showSettingsDialog({ settings, backgrounds: initialBackgrounds, initialTab = 'general' }) {
@@ -357,6 +360,14 @@ export async function showSettingsDialog({ settings, backgrounds: initialBackgro
 
         refreshGrid();
         refreshPreview();
+        if (initialTab === 'background') {
+          const section = controller.bodyEl.querySelectorAll('.settings-section')[1];
+          if (section) {
+            setTimeout(() => {
+              controller.bodyEl.scrollTop = section.offsetTop - 8;
+            }, 40);
+          }
+        }
 
         grid.addEventListener('click', async (event) => {
           const upload = event.target.closest('#settings-bg-upload');
@@ -472,8 +483,8 @@ export function showPageSettingsDialog(page) {
           <div class="form-field">
             <label for="page-accent">主题强调色（按钮、链接）</label>
             <div class="field-inline">
-              <input type="color" id="page-accent" class="insp-color" value="${escapeHtml(current.accent || '#4f46e5')}">
-              <input class="text-input" id="page-accent-text" value="${escapeHtml(current.accent || '#4f46e5')}" maxlength="40">
+              <input type="color" id="page-accent" class="insp-color" value="${escapeHtml(current.accent || '#c43e1c')}">
+              <input class="text-input" id="page-accent-text" value="${escapeHtml(current.accent || '#c43e1c')}" maxlength="40">
             </div>
           </div>
           <div class="form-field">
@@ -522,7 +533,7 @@ export function showPageSettingsDialog(page) {
           controller.close({
             background: controller.bodyEl.querySelector('#page-bg-text').value.trim() || '#ffffff',
             color: controller.bodyEl.querySelector('#page-color-text').value.trim() || '#1f2937',
-            accent: controller.bodyEl.querySelector('#page-accent-text').value.trim() || '#4f46e5',
+            accent: controller.bodyEl.querySelector('#page-accent-text').value.trim() || '#c43e1c',
             fontFamily: controller.bodyEl.querySelector('#page-font').value,
             maxWidth: `${Math.max(320, Math.min(2400, Math.round(width)))}px`,
             padding: paddingRaw
@@ -543,8 +554,8 @@ export function showAboutDialog(info) {
     title: '关于网页工坊',
     body: `
       <div class="about-hero">
-        <div class="brand-mark">W</div>
-        <h4>网页工坊 <span style="font-weight:500;color:var(--muted)">v${escapeHtml(info.version || '1.0.0')}</span></h4>
+        <div class="about-logo"><img src="../assets/icon.png" alt=""></div>
+        <h4>网页工坊 <span style="font-weight:500;color:var(--muted)">v${escapeHtml(info.version || '0.2.1')}</span></h4>
         <p>像写文档一样制作网页的 Windows 可视化编辑器</p>
       </div>
       <div class="about-list">

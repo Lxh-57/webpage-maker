@@ -6,27 +6,58 @@
   <title>网页工坊</title>
   <link rel="stylesheet" href="vendor/codemirror/lib/codemirror.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fluent.css">
 </head>
 <body>
   <div id="app">
     <section id="welcome-screen" class="screen welcome-screen hidden" aria-label="欢迎页">
-      <div class="welcome-bg" id="welcome-bg"></div>
-      <div class="welcome-bg-tint"></div>
       <aside class="welcome-rail" aria-label="欢迎页工具栏">
-        <div class="brand-mark" title="网页工坊">W</div>
+        <div class="welcome-brand">
+          <img class="welcome-brand-logo" src="../assets/icon.png" alt="">
+          <div class="welcome-brand-text">
+            <strong>网页工坊</strong>
+            <span>WebCraft</span>
+          </div>
+        </div>
+        <nav class="welcome-nav" aria-label="应用菜单">
+          <button class="rail-btn" id="welcome-btn-bg" title="背景设置">
+            <span class="rail-ic" data-icon="image" data-icon-size="20"></span><span class="rail-label">背景设置</span>
+          </button>
+          <button class="rail-btn" id="welcome-btn-settings" title="设置">
+            <span class="rail-ic" data-icon="settings" data-icon-size="20"></span><span class="rail-label">设置</span>
+          </button>
+          <button class="rail-btn" id="welcome-btn-guide" title="新手引导">
+            <span class="rail-ic" data-icon="help" data-icon-size="20"></span><span class="rail-label">新手引导</span>
+          </button>
+          <button class="rail-btn" id="welcome-btn-about" title="关于网页工坊">
+            <span class="rail-ic" data-icon="info" data-icon-size="20"></span><span class="rail-label">关于网页工坊</span>
+          </button>
+        </nav>
         <div class="rail-spacer"></div>
-        <button class="rail-btn" id="welcome-btn-bg" title="背景设置" data-icon="image" data-icon-size="21"></button>
-        <button class="rail-btn" id="welcome-btn-settings" title="设置" data-icon="settings" data-icon-size="21"></button>
-        <button class="rail-btn" id="welcome-btn-guide" title="新手引导" data-icon="help" data-icon-size="21"></button>
-        <button class="rail-btn" id="welcome-btn-about" title="关于网页工坊" data-icon="info" data-icon-size="21"></button>
-        <div class="rail-version" id="welcome-version">v1.0</div>
+        <div class="rail-version" id="welcome-version">v0.2.1</div>
       </aside>
       <div class="welcome-main">
         <header class="welcome-header">
-          <p class="welcome-eyebrow">WEB PAGE STUDIO</p>
-          <h1 class="welcome-greeting" id="welcome-greeting">Hi，早上好</h1>
-          <p class="welcome-sub">像写文档一样，轻松制作属于你的网页。</p>
+          <div class="welcome-header-copy">
+            <p class="welcome-eyebrow">网页工坊 · 工作区</p>
+            <h1 class="welcome-greeting" id="welcome-greeting">Hi，早上好</h1>
+            <p class="welcome-sub">像写文档一样，轻松制作属于你的网页。</p>
+          </div>
+          <button class="welcome-theme-card" id="welcome-theme-card" type="button" title="更换欢迎页背景">
+            <span class="welcome-theme-preview" aria-hidden="true">
+              <span class="welcome-bg" id="welcome-bg"></span>
+              <span class="welcome-bg-tint"></span>
+            </span>
+            <span class="welcome-theme-caption">
+              <strong>欢迎页背景</strong>
+              <span>点击更换</span>
+            </span>
+          </button>
         </header>
+        <div class="welcome-section-head">
+          <h2>开始</h2>
+          <span>新建网页、打开已有项目，或从模板开始</span>
+        </div>
         <div class="welcome-cards" id="welcome-cards">
           <button class="feature-card card-new" id="card-new" data-action="new">
             <span class="card-icon" data-icon="plus" data-icon-size="24"></span>
@@ -68,7 +99,7 @@
       <header class="editor-header">
         <div class="editor-titlebar">
           <button class="icon-btn" id="editor-back" title="返回欢迎页" data-icon="arrow-left" data-icon-size="20"></button>
-          <div class="editor-brand"><span class="brand-mark small">W</span><span>网页工坊</span></div>
+          <div class="editor-brand"><img class="brand-logo small" src="../assets/icon.png" alt=""><span>网页工坊</span></div>
           <div class="project-title-wrap">
             <input id="project-title-input" class="project-title-input" maxlength="80" aria-label="网页标题" value="未命名网页">
             <span class="project-path" id="project-path"></span>
@@ -111,7 +142,7 @@
 
             <div class="ribbon-panel" data-panel="insert">
               <div class="tool-group">
-                <span class="group-label">点击插入到末尾，或拖拽到画布中的目标位置</span>
+                <span class="group-label">点击插入，或拖拽到画布</span>
                 <div class="group-items insert-items">
                   <button class="tool-btn insert-btn" draggable="true" data-insert="heading" title="插入标题"><span data-icon="heading"></span>标题</button>
                   <button class="tool-btn insert-btn" draggable="true" data-insert="text" title="插入正文段落"><span data-icon="text"></span>正文</button>
@@ -209,6 +240,20 @@
       </header>
 
       <div class="editor-body">
+        <aside class="page-pane" aria-label="页面缩略图">
+          <div class="page-pane-head"><span>页面</span><span class="page-pane-count">1</span></div>
+          <button class="page-thumb active" id="page-thumb" type="button" title="当前页面" aria-label="页面 1">
+            <span class="page-thumb-num">1</span>
+            <span class="page-thumb-paper">
+              <span class="page-thumb-accent"></span>
+              <strong class="page-thumb-title" id="page-thumb-title">未命名网页</strong>
+              <span class="page-thumb-line"></span>
+              <span class="page-thumb-line short"></span>
+              <span class="page-thumb-block"></span>
+            </span>
+          </button>
+          <div class="page-pane-tip">当前项目仅 1 页</div>
+        </aside>
         <main class="preview-area" id="preview-area">
           <div class="preview-bar">
             <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>

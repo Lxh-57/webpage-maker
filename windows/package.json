@@ -1,7 +1,7 @@
 {
   "name": "webcraft",
   "productName": "网页工坊",
-  "version": "1.0.0",
+  "version": "0.2.1",
   "description": "网页工坊 — Windows 网页可视化编辑器，所见即所得编辑、实时代码同步、标准网页导出。",
   "main": "main/main.js",
   "author": "WebCraft",
@@ -12,8 +12,9 @@
     "test": "node --test tests/*.test.js",
     "test:e2e": "node e2e/run-e2e.js",
     "assets": "node build/generate-assets.js",
-    "package": "node build/package.js",
-    "build:installer": "powershell -NoProfile -ExecutionPolicy Bypass -File build/build-installer.ps1"
+    "package": "node build/package.js && powershell -NoProfile -ExecutionPolicy Bypass -File ..\\..\\签名\\自动签名.ps1 -Target Exe",
+    "build:installer": "powershell -NoProfile -ExecutionPolicy Bypass -File build/build-installer.ps1",
+    "sign": "powershell -NoProfile -ExecutionPolicy Bypass -File ..\\..\\签名\\自动签名.ps1"
   },
   "dependencies": {
     "node-html-parser": "9.0.22"

@@ -4,10 +4,10 @@
 
 - **应用名称**：网页工坊
 - **包名**：`com.webcraft.app`
-- **版本**：`1.0.0`
+- **版本**：`0.2.0`
 - **最低系统**：Android 8.0（API 26）
 - **目标 SDK**：34（compileSdk 35）
-- **APK**：`D:\编程项目\网页生成器\安装包\网页工坊-Android-1.0.0.apk`
+- **APK**：`D:\编程项目\网页生成器\安装包\网页工坊-Android-0.2.0.apk`
 - **许可**：MIT（见 [LICENSE](LICENSE)）
 
 ## 一、改编方式：为什么不用 JNI
@@ -118,9 +118,15 @@ cd 'D:\编程项目\网页生成器\源代码\Android'
 .\gradlew.bat :app:assembleRelease
 ```
 
-产物：`app/build/outputs/apk/release/app-release.apk`。
+产物：`app/build/outputs/apk/release/app-release.apk`（Gradle `signingConfigs.release` 会读取 `keystore.properties` 自动写入签名）。发布到 `安装包` 目录后，也可运行统一签名脚本重新签名：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File 'D:\编程项目\网页生成器\签名\自动签名.ps1' -Target Apk
+```
 
 说明：
+
+- 签名密码（`keystore.properties` 中的 `storePassword` / `keyPassword`）统一为 `Lxh20260711`；`签名\自动签名.ps1` 默认使用该密码为 EXE 和 APK 签名。
 
 - 项目位于包含中文的路径下，`gradle.properties` 已设置 `android.overridePathCheck=true`；这是 AGP 允许非 ASCII 项目路径的官方开关。
 - Gradle wrapper 的 `validateDistributionUrl=false` 是为了在初次生成 wrapper 时绕开当前网络无法校验官方地址的问题；构建时会正常下载 Gradle 8.11.1。

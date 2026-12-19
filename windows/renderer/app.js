@@ -178,8 +178,8 @@ function initWelcomeCallbacks() {
       }
     },
 
-    onSettings: async () => {
-      const result = await showSettingsDialog({ settings: state.settings, backgrounds: state.backgrounds });
+    onSettings: async (tab) => {
+      const result = await showSettingsDialog({ settings: state.settings, backgrounds: state.backgrounds, initialTab: tab || 'general' });
       if (!result) return;
       if (result.action === 'replay-guide') {
         const res = await runOnboarding({ settings: state.settings, mode: 'guide' });

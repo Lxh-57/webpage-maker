@@ -18,15 +18,18 @@ function log(step) {
 }
 
 async function launch(userDataDir) {
+  const env = {
+    ...process.env,
+    WEBCRAFT_TEST_MODE: '1',
+    WEBCRAFT_USER_DATA: userDataDir
+  };
+  // 在已经设置 Electron 运行环境的终端中（例如 IDE 集成终端）避免 Electron 被当成 Node 运行。
+  delete env.ELECTRON_RUN_AS_NODE;
   const app = await electron.launch({
     executablePath: ELECTRON_EXE,
-    args: PACKAGED_EXE ? [] : [ROOT],
+    args: PACKAGED_EXE ? ['--no-sandbox'] : [ROOT, '--no-sandbox'],
     cwd: PACKAGED_EXE ? path.dirname(PACKAGED_EXE) : ROOT,
-    env: {
-      ...process.env,
-      WEBCRAFT_TEST_MODE: '1',
-      WEBCRAFT_USER_DATA: userDataDir
-    },
+    env,
     timeout: 60000
   });
   const page = await app.firstWindow();

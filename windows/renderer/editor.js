@@ -6,16 +6,16 @@ import { openModal, promptInput, showConfirm, showPageSettingsDialog } from './m
 const EDITOR_FRAME_CSS = `
 html { cursor: default; }
 body { min-height: 100vh; }
-[data-wf-hover] { outline: 2px dashed rgba(79, 70, 229, 0.55) !important; outline-offset: 3px; cursor: pointer; }
-[data-wf-selected] { outline: 2px solid #4f46e5 !important; outline-offset: 3px; }
-[contenteditable="true"] { outline: 2px solid #0ea5e9 !important; outline-offset: 3px; cursor: text; caret-color: #0ea5e9; }
-.wf-editor-handle { position: absolute; z-index: 2147483647; width: 24px; height: 24px; border-radius: 7px;
-  background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; display: flex; align-items: center;
-  justify-content: center; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.45); cursor: grab; user-select: none;
+[data-wf-hover] { outline: 2px dashed rgba(196, 62, 28, 0.55) !important; outline-offset: 3px; cursor: pointer; }
+[data-wf-selected] { outline: 2px solid #c43e1c !important; outline-offset: 3px; }
+[contenteditable="true"] { outline: 2px solid #0f6cbd !important; outline-offset: 3px; cursor: text; caret-color: #0f6cbd; }
+.wf-editor-handle { position: absolute; z-index: 2147483647; width: 24px; height: 24px; border-radius: 5px;
+  background: #c43e1c; color: #fff; display: flex; align-items: center;
+  justify-content: center; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); cursor: grab; user-select: none;
   -webkit-user-select: none; border: 2px solid rgba(255, 255, 255, 0.9); }
 .wf-editor-handle:active { cursor: grabbing; }
-.wf-editor-drop-line { position: absolute; z-index: 2147483646; background: #4f46e5; border-radius: 2px;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2); pointer-events: none; }
+.wf-editor-drop-line { position: absolute; z-index: 2147483646; background: #c43e1c; border-radius: 2px;
+  box-shadow: none; pointer-events: none; }
 `;
 
 const HANDLE_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
@@ -159,6 +159,7 @@ export class Editor {
     this.dom.title.addEventListener('input', () => {
       const value = this.dom.title.value;
       this.dom.previewTitle.textContent = value || '未命名网页';
+      this.updatePageThumbTitle(value);
       this.markDirty();
       this.syncDebounce();
     });
@@ -404,6 +405,11 @@ export class Editor {
 
   /* ============ Project lifecycle ============ */
 
+  updatePageThumbTitle(value) {
+    const el = document.getElementById('page-thumb-title');
+    if (el) el.textContent = String(value || '').trim() || '未命名网页';
+  }
+
   async loadProject(project, { mode } = {}) {
     this.sessionId += 1;
     this.syncDebounce.cancel();
@@ -433,6 +439,7 @@ export class Editor {
 
     this.dom.title.value = project.title || '未命名网页';
     this.dom.previewTitle.textContent = project.title || '未命名网页';
+    this.updatePageThumbTitle(project.title || '未命名网页');
     this.dom.path.textContent = project.path || '';
     this.dom.path.title = project.path || '';
     this.dom.statusPath.textContent = project.path || '';
@@ -1051,6 +1058,7 @@ export class Editor {
       if (this.dom.title.value !== title) {
         this.dom.title.value = title;
         this.dom.previewTitle.textContent = title;
+        this.updatePageThumbTitle(title);
       }
       if (this.project) this.project.title = title;
     }
@@ -1288,7 +1296,7 @@ export class Editor {
   resetToolbarControls() {
     if (!this.dom.fontSize) return;
     this.dom.fontSize.value = '';
-    this.dom.textColor.value = '#4f46e5';
+    this.dom.textColor.value = '#1f2937';
     this.dom.bgColor.value = '#ffffff';
     this.dom.radius.value = '';
     this.dom.padding.value = '';

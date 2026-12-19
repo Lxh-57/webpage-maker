@@ -2,9 +2,10 @@
 
 网页工坊是一款面向 Windows 10 及以上的 **网页可视化编辑器**：像写文档一样通过点击、输入、拖拽来编辑网页，后端实时生成并同步标准代码，保存时导出为可直接打开的标准网页文件夹。
 
+- **0.2.1 界面更新**：改用 PowerPoint 风格的浅色 Fluent 界面——浅灰标题栏、平面功能区、左侧页面缩略图、画布和右侧任务窗格；去掉原深色渐变、玻璃拟态与发光紫蓝配色。应用/安装程序图标改为无字母的「纸页 + 铅笔」简洁图标。
 - 应用名称：**网页工坊**（`网页工坊.exe`）
-- 版本：`1.0.0`
-- 安装包：`D:\编程项目\网页生成器\安装包\网页工坊-Setup-1.0.0.exe`
+- 版本：`0.2.1`
+- 安装包：`D:\编程项目\网页生成器\安装包\网页工坊-Setup-0.2.1.exe`
 - 源码目录：`D:\编程项目\网页生成器\源代码\`
 
 ## 一、功能概览
@@ -66,7 +67,7 @@
 │       ├── templates.js     # 模板列表
 │       └── backgrounds.js   # 内置背景列表与自定义背景存储
 ├── renderer/                # 渲染层（原生 HTML/CSS/ES Modules，无构建步骤）
-│   ├── index.html / styles.css
+│   ├── index.html / styles.css / fluent.css
 │   ├── app.js               # 启动路由、首次引导、欢迎页与编辑页衔接
 │   ├── welcome.js / onboarding.js / modals.js
 │   ├── editor.js            # 画布选择/编辑/拖拽、属性面板、历史、同步、保存
@@ -126,17 +127,22 @@ npm run test:e2e
 # 打包应用目录（build/dist/网页工坊-win32-x64）
 npm run package
 
-# 编译 Inno Setup 安装包（输出到 ..\安装包\网页工坊-Setup-1.0.0.exe）
+# 编译 Inno Setup 安装包（输出到 ..\安装包\网页工坊-Setup-0.2.1.exe）
 npm run build:installer # 或 powershell -NoProfile -ExecutionPolicy Bypass -File build\build-installer.ps1
+
+# 单独对 EXE / APK 执行自动签名（默认密码 Lxh20260711）
+npm run sign # 等价于 powershell -NoProfile -ExecutionPolicy Bypass -File ..\..\签名\自动签名.ps1
 ```
 
+- `npm run package` 与 `npm run build:installer` 完成后会自动调用 `签名\自动签名.ps1` 为应用 exe 与安装程序 exe 写入 Authenticode 签名。
+- `签名\自动签名.ps1` 同时支持 `-Target Exe`、`-Target Apk` 与 `-Target All`（默认），签名密码默认 `Lxh20260711`；首次运行会生成自签名代码签名证书 `签名\webcraft-codesign.pfx`。
 - `npm run build:installer` 默认查找 `C:\Users\lxh\.webcraft-tools\InnoSetup7\ISCC.exe` 及常见安装路径；也可设置环境变量 `INNO_SETUP_ISCC` 指向 `ISCC.exe`。
 - 针对已打包应用运行同一套端到端测试：
   `$env:WEBCRAFT_E2E_EXE = 'D:\编程项目\网页生成器\源代码\build\dist\网页工坊-win32-x64\网页工坊.exe'; npm run test:e2e`
 
 ## 五、安装包说明
 
-- 输出文件：`D:\编程项目\网页生成器\安装包\网页工坊-Setup-1.0.0.exe`
+- 输出文件：`D:\编程项目\网页生成器\安装包\网页工坊-Setup-0.2.1.exe`
 - 安装范围：**按机器安装**（`PrivilegesRequired=admin`，需要管理员权限），默认安装到 `{autopf}\网页工坊`（即 `C:\Program Files\网页工坊`），向导中可自定义安装路径。
 - 安装向导为简体中文，提供「附加任务」勾选项：
   - 在开始菜单中创建快捷方式（默认勾选）
@@ -150,7 +156,7 @@ npm run build:installer # 或 powershell -NoProfile -ExecutionPolicy Bypass -Fil
   - 任务栏固定快捷方式（卸载时调用 `pin-taskbar.ps1 -Action unpin` 并清理指向本程序的任务栏快捷方式）
   - 注册表卸载信息由 Inno 自动写入并移除；应用运行期间不写其他注册表项
 - 静默参数（供管理员验证）：
-  - 安装：`网页工坊-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS="startmenu,desktopicon,taskbar" /DIR="D:\Test\网页工坊"`
+  - 安装：`网页工坊-Setup-0.2.1.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS="startmenu,desktopicon,taskbar" /DIR="D:\Test\网页工坊"`
   - 卸载：`"D:\Test\网页工坊\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`
 - 注意：用户自己创建的网页项目文件夹属于用户文档，**卸载时不会删除**。
 
@@ -168,4 +174,4 @@ npm run build:installer # 或 powershell -NoProfile -ExecutionPolicy Bypass -Fil
 - 开发者模式的「原始 HTML」插入会忽略 `<script>/<style>/<link>/<meta>`，自定义属性不允许 `on*` 事件处理属性。
 - 图片插入依赖项目的 `assets/` 目录；若用户在源码中手动改写 `src`，将不再自动复制外部图片。
 - 卸载清理的是当前卸载用户的 `%APPDATA%\网页工坊`；若多个 Windows 用户使用同一台电脑，其他用户的数据目录需各自清理。
-- 安装包未进行代码签名，Windows SmartScreen 可能提示未知发布者。
+- 安装包使用本地自签名代码签名证书签名（密码 `Lxh20260711`）；未将该证书加入系统受信任根，Windows SmartScreen 仍可能提示未知发布者，正式发布请替换为受信任 CA 证书。

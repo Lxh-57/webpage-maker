@@ -601,7 +601,7 @@ export function showAboutDialog(info) {
     body: `
       <div class="about-hero">
         <div class="brand-mark">W</div>
-        <h4>网页工坊 <span style="font-weight:500;color:var(--muted)">v${escapeHtml(info.version || '1.0.0')}</span></h4>
+        <h4>网页工坊 <span style="font-weight:500;color:var(--muted)">v${escapeHtml(info.version || '0.2.0')}</span></h4>
         <p>像写文档一样制作网页的 Android 可视化编辑器</p>
       </div>
       <div class="about-list">

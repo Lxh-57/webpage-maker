@@ -23,7 +23,7 @@ class TemplatesService {
           name: meta.name || entry.name,
           description: meta.description || '',
           tags: Array.isArray(meta.tags) ? meta.tags : [],
-          accent: meta.accent || '#4f46e5',
+          accent: meta.accent || '#c43e1c',
           thumbUrl: fs.existsSync(thumbPath) ? pathToFileURL(thumbPath).href : ''
         });
       } catch {

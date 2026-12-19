@@ -1,8 +1,12 @@
-Add-Type -AssemblyName System.Drawing
+﻿Add-Type -AssemblyName System.Drawing
 
 $root = Split-Path -Parent $PSScriptRoot
 $assets = Join-Path $root 'assets'
 New-Item -ItemType Directory -Force -Path $assets | Out-Null
+
+function New-Color([int]$r, [int]$g, [int]$b, [int]$a = 255) {
+  return [System.Drawing.Color]::FromArgb($a, $r, $g, $b)
+}
 
 function New-RoundedRectPath([float]$x, [float]$y, [float]$w, [float]$h, [float]$r) {
   $path = New-Object System.Drawing.Drawing2D.GraphicsPath
@@ -15,51 +19,123 @@ function New-RoundedRectPath([float]$x, [float]$y, [float]$w, [float]$h, [float]
   return $path
 }
 
-function Render-Icon([int]$size, [string]$outFile) {
+function New-PointArray([float[]]$values) {
+  $points = New-Object 'System.Drawing.PointF[]' ($values.Length / 2)
+  for ($i = 0; $i -lt $values.Length; $i += 2) {
+    $points[$i / 2] = New-Object System.Drawing.PointF($values[$i], $values[$i + 1])
+  }
+  return $points
+}
+
+# 设计说明：简洁的“纸页 + 铅笔”图标，不含任何字母。
+# 圆角珊瑚橙色底、白色折角纸页、少量内容占位条与一支斜放铅笔，代表“网页编写”。
+function Render-Master {
+  $size = 1024
   $bmp = New-Object System.Drawing.Bitmap($size, $size, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
   $g = [System.Drawing.Graphics]::FromImage($bmp)
   $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
   $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+  $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+  $g.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
   $g.Clear([System.Drawing.Color]::Transparent)
 
-  $pad = [float]($size * 0.05)
-  $rect = New-Object System.Drawing.RectangleF($pad, $pad, ($size - 2 * $pad), ($size - 2 * $pad))
-  $path = New-RoundedRectPath $rect.X $rect.Y $rect.Width $rect.Height ([float]($size * 0.22))
-  $brush = New-Object System.Drawing.Drawing2D.LinearGradientBrush($rect, [System.Drawing.Color]::FromArgb(255, 79, 70, 229), [System.Drawing.Color]::FromArgb(255, 14, 165, 233), 45)
-  $g.FillPath($brush, $path)
+  # 圆角底板（柔和纵向渐变）
+  $tileRect = New-Object System.Drawing.RectangleF(32, 32, 960, 960)
+  $tilePath = New-RoundedRectPath $tileRect.X $tileRect.Y $tileRect.Width $tileRect.Height 210
+  $tileTop = [System.Drawing.Color]::FromArgb(255, 226, 84, 46)
+  $tileBottom = [System.Drawing.Color]::FromArgb(255, 188, 63, 30)
+  $tileBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush($tileRect, $tileTop, $tileBottom, [System.Drawing.Drawing2D.LinearGradientMode]::Vertical)
+  $g.FillPath($tileBrush, $tilePath)
 
-  $glow = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(36, 255, 255, 255))
-  $g.FillEllipse($glow, ($size * 0.55), (-$size * 0.12), ($size * 0.62), ($size * 0.62))
+  # 白色纸页（圆角矩形，右上角通过折角三角形裁出缺口）
+  $pagePath = New-RoundedRectPath 238 134 504 720 46
+  $paperBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 255, 252, 249))
+  $g.FillPath($paperBrush, $pagePath)
 
-  $fontSize = [float]($size * 0.52)
-  $font = New-Object System.Drawing.Font('Segoe UI', $fontSize, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
-  $sf = New-Object System.Drawing.StringFormat
-  $sf.Alignment = [System.Drawing.StringAlignment]::Center
-  $sf.LineAlignment = [System.Drawing.StringAlignment]::Center
-  $white = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
-  $textRect = New-Object System.Drawing.RectangleF(0, (-[float]($size * 0.01)), $size, $size)
-  $g.DrawString('W', $font, $white, $textRect, $sf)
+  $cutTri = New-PointArray @(590, 124, 752, 124, 752, 306)
+  $g.FillPolygon($tileBrush, $cutTri)
 
-  $dotSize = [float]($size * 0.085)
-  $dot = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 253, 224, 71))
-  $g.FillEllipse($dot, ($size * 0.68), ($size * 0.68), $dotSize, $dotSize)
+  # 折角
+  $foldBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 247, 197, 180))
+  $foldTri = New-PointArray @(590, 134, 590, 296, 742, 296)
+  $g.FillPolygon($foldBrush, $foldTri)
+  $foldPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(255, 226, 142, 116), 5)
+  $g.DrawLine($foldPen, 590, 134, 742, 296)
 
+  # 纸页内容占位条（不是文字）
+  $accentBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 219, 80, 43))
+  $mutedBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 226, 222, 218))
+  $accentBar = New-RoundedRectPath 318 362 54 20 10
+  $lineBar1 = New-RoundedRectPath 318 408 242 22 11
+  $lineBar2 = New-RoundedRectPath 318 454 182 22 11
+  $g.FillPath($accentBrush, $accentBar)
+  $g.FillPath($mutedBrush, $lineBar1)
+  $g.FillPath($mutedBrush, $lineBar2)
+
+  # 铅笔（以自身中心旋转 45°，笔尖朝左下）
+  $state = $g.Save()
+  $g.TranslateTransform(742, 704)
+  $g.RotateTransform(45)
+  $eraserBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 247, 186, 170))
+  $ferruleBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 244, 198, 93))
+  $bodyBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 250, 184, 56))
+  $bodyLightBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 255, 205, 106))
+  $bodyShadeBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 228, 151, 32))
+  $woodBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 243, 211, 185))
+  $graphiteBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 51, 45, 42))
+
+  $eraserPath = New-RoundedRectPath -x (-38) -y (-192) -w 76 -h 60 -r 24
+  $g.FillPath($eraserBrush, $eraserPath)
+  $g.FillRectangle($ferruleBrush, -38, -132, 76, 26)
+  $g.FillRectangle($bodyBrush, -38, -106, 76, 218)
+  $g.FillRectangle($bodyLightBrush, -38, -106, 12, 218)
+  $g.FillRectangle($bodyShadeBrush, 25, -106, 13, 218)
+  $woodTri = New-PointArray @(-38, 112, 38, 112, 0, 190)
+  $graphiteTri = New-PointArray @(-15, 164, 15, 164, 0, 190)
+  $g.FillPolygon($woodBrush, $woodTri)
+  $g.FillPolygon($graphiteBrush, $graphiteTri)
+  $g.Restore($state)
+
+  # 释放绘画资源
+  foreach ($item in @($tileBrush, $paperBrush, $foldBrush, $foldPen, $accentBrush, $mutedBrush, $eraserBrush, $ferruleBrush, $bodyBrush, $bodyLightBrush, $bodyShadeBrush, $woodBrush, $graphiteBrush)) {
+    $item.Dispose()
+  }
   $g.Dispose()
-  $bmp.Save($outFile, [System.Drawing.Imaging.ImageFormat]::Png)
-  $bmp.Dispose()
+  return $bmp
 }
 
+function Resize-Bitmap([System.Drawing.Bitmap]$source, [int]$size) {
+  $bmp = New-Object System.Drawing.Bitmap($size, $size, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  $g = [System.Drawing.Graphics]::FromImage($bmp)
+  $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+  $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+  $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+  $g.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
+  $g.Clear([System.Drawing.Color]::Transparent)
+  $dest = New-Object System.Drawing.Rectangle(0, 0, $size, $size)
+  $g.DrawImage($source, $dest, 0, 0, $source.Width, $source.Height, [System.Drawing.GraphicsUnit]::Pixel)
+  $g.Dispose()
+  return $bmp
+}
+
+$master = Render-Master
 $tmp = Join-Path $env:TEMP 'webcraft-icon'
 New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 $sizes = @(16, 24, 32, 48, 64, 128, 256)
 $pngs = @()
 foreach ($s in $sizes) {
   $f = Join-Path $tmp "icon-$s.png"
-  Render-Icon $s $f
+  $small = Resize-Bitmap $master $s
+  $small.Save($f, [System.Drawing.Imaging.ImageFormat]::Png)
+  $small.Dispose()
   $pngs += $f
 }
-Copy-Item (Join-Path $tmp 'icon-256.png') (Join-Path $assets 'icon.png') -Force
+$icon256 = Resize-Bitmap $master 256
+$icon256.Save((Join-Path $assets 'icon.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+$icon256.Dispose()
+$master.Dispose()
 
+# 手工写入包含多尺寸 PNG 帧的 ICO
 $icoPath = Join-Path $assets 'icon.ico'
 $fs = [System.IO.File]::Create($icoPath)
 $bw = New-Object System.IO.BinaryWriter($fs)

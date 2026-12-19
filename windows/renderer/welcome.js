@@ -73,6 +73,8 @@ export class WelcomeView {
 
     $('#welcome-btn-settings').addEventListener('click', () => this.callbacks.onSettings('general'));
     $('#welcome-btn-bg').addEventListener('click', () => this.callbacks.onSettings('background'));
+    const themeCard = $('#welcome-theme-card');
+    if (themeCard) themeCard.addEventListener('click', () => this.callbacks.onSettings('background'));
     $('#welcome-btn-guide').addEventListener('click', () => this.callbacks.onGuide());
     $('#welcome-btn-about').addEventListener('click', () => this.callbacks.onAbout());
 

@@ -2,11 +2,11 @@
 ; 按机器安装（需要管理员权限），支持自定义安装路径、开始菜单/桌面/任务栏选项、离线安装与卸载清理。
 
 #define MyAppName "网页工坊"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "0.2.1"
 #define MyAppPublisher "WebCraft"
 #define MyAppExeName "网页工坊.exe"
 #define MyDistDir "..\build\dist\网页工坊-win32-x64"
-#define MyOutputDir "..\..\安装包"
+#define MyOutputDir "..\..\..\安装包"
 
 [Setup]
 AppId={{8D5F9A2C-3B7E-4C61-A9D2-5E8F1B3C7D04}
@@ -14,7 +14,7 @@ AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
 AppPublisher={#MyAppPublisher}
-VersionInfoVersion=1.0.0.0
+VersionInfoVersion=0.2.1.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} 安装程序
 VersionInfoProductName={#MyAppName}

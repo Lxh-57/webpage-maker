@@ -214,7 +214,7 @@ function createWindow() {
     minWidth: 1080,
     minHeight: 700,
     title: APP_NAME,
-    backgroundColor: '#eef1f8',
+    backgroundColor: '#f3f2f1',
     icon: path.join(__dirname, '..', 'assets', 'icon.ico'),
     show: false,
     webPreferences: {
