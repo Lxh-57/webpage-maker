@@ -3,7 +3,7 @@
 网页工坊是一款完全离线的 **网页可视化编辑器**：像写文档一样通过点击、输入、拖拽来编辑网页，实时生成并同步标准代码，保存时导出为可直接打开或部署的静态网页文件夹。项目同时提供 **Windows 桌面版** 与 **Android 版**；两端统一使用浅色 Fluent / PowerPoint 风格界面、同一套图标、模板与代码生成规则，并共享标准网页导出格式。
 
 - **开源地址**：<https://github.com/Lxh-57/webpage-maker>
-- **许可协议**：MIT（见 [windows/LICENSE](windows/LICENSE) 与 [Android/LICENSE](Android/LICENSE)）
+- **许可协议**：MIT
 
 ## 版本与发行版
 
